@@ -1,0 +1,1 @@
+<?php require 'config.php';login_required();header('Content-Type:text/plain; charset=utf-8');$id=(int)($_GET['ward_id']??0);$q=db()->prepare("SELECT COUNT(*) FROM FBS_beds WHERE ward_id=? AND status='Available'");$q->execute([$id]);echo (int)$q->fetchColumn().' available bed(s)';
